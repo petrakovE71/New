@@ -246,18 +246,6 @@ INDEX idx_category_date (category, pub_date DESC)
 -- Полнотекстовый поиск
 FULLTEXT INDEX idx_search (title, description)
 ```
-
-### PHP8 возможности
-
-- ✅ Typed properties
-- ✅ Constructor property promotion
-- ✅ Named arguments
-- ✅ Match expressions
-- ✅ Nullsafe operator (?->)
-- ✅ Union types
-- ✅ Attributes
-- ✅ Strict types
-
 ## Производительность
 
 ### Оптимизации:
@@ -349,20 +337,8 @@ sudo chown -R www-data:www-data /path/to/News
 sudo chmod -R 775 logs
 ```
 
-## Лицензия
-
-MIT License
-
-## Автор
-
-Новостной агрегатор - тестовое задание
-
----
-
 **Требования к окружению:**
 - PHP >= 8.0
 - MySQL >= 5.7
 - Memcached >= 1.4
 - Composer
-
-**Поддержка:** Для вопросов и предложений создавайте issue в репозитории.
