@@ -1,0 +1,51 @@
+.
+├── config
+│   ├── app.php
+│   ├── database.php
+│   └── memcached.php
+├── cron
+│   └── fetch_news.php
+├── logs
+├── public
+│   ├── assets
+│   │   ├── css
+│   │   └── js
+│   └── index.php
+├── sql
+│   └── schema.sql
+├── src
+│   ├── Controllers
+│   │   ├── AdminController.php
+│   │   └── NewsController.php
+│   ├── Core
+│   │   ├── Cache.php
+│   │   ├── Database.php
+│   │   ├── Logger.php
+│   │   └── Router.php
+│   ├── Models
+│   │   └── News.php
+│   └── Services
+│       ├── NewsService.php
+│       └── RSSParser.php
+├── views
+│   ├── admin
+│   │   ├── dashboard.php
+│   │   └── logs.php
+│   ├── errors
+│   │   └── 404.php
+│   ├── news
+│   │   ├── detail.php
+│   │   └── list.php
+│   └── layout.php
+├── INSTALL.md
+├── PROJECT_SUMMARY.md
+├── README.md
+├── STRUCTURE.txt
+├── apache-vhost.conf.example
+├── check-requirements.php
+├── composer.json
+├── composer.lock
+├── nginx-vhost.conf.example
+└── setup.sh
+
+18 directories, 31 files

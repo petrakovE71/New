@@ -1,0 +1,54 @@
+# Apache VirtualHost Configuration Example
+# Copy this to /etc/apache2/sites-available/news-aggregator.conf
+# Then run: sudo a2ensite news-aggregator && sudo systemctl reload apache2
+
+<VirtualHost *:80>
+    ServerName news.local
+    ServerAlias www.news.local
+
+    DocumentRoot /path/to/News/public
+
+    <Directory /path/to/News/public>
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require all granted
+
+        # Rewrite rules (if .htaccess doesn't work)
+        <IfModule mod_rewrite.c>
+            RewriteEngine On
+            RewriteCond %{REQUEST_FILENAME} !-f
+            RewriteCond %{REQUEST_FILENAME} !-d
+            RewriteRule ^ index.php [QSA,L]
+        </IfModule>
+    </Directory>
+
+    # Logs
+    ErrorLog ${APACHE_LOG_DIR}/news_error.log
+    CustomLog ${APACHE_LOG_DIR}/news_access.log combined
+
+    # PHP Settings
+    <IfModule mod_php.c>
+        php_admin_value upload_max_filesize 10M
+        php_admin_value post_max_size 10M
+        php_admin_value memory_limit 256M
+        php_admin_value max_execution_time 300
+        php_admin_flag display_errors Off
+        php_admin_flag log_errors On
+    </IfModule>
+</VirtualHost>
+
+# SSL VirtualHost (optional)
+#<VirtualHost *:443>
+#    ServerName news.local
+#    DocumentRoot /path/to/News/public
+#
+#    SSLEngine on
+#    SSLCertificateFile /etc/ssl/certs/news.crt
+#    SSLCertificateKeyFile /etc/ssl/private/news.key
+#
+#    <Directory /path/to/News/public>
+#        Options -Indexes +FollowSymLinks
+#        AllowOverride All
+#        Require all granted
+#    </Directory>
+#</VirtualHost>
